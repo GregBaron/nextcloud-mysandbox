@@ -1,0 +1,11 @@
+# MySandbox Nextcloud with auto-login for iframe embedding
+# Based on official Nextcloud image
+
+FROM nextcloud:stable
+
+# Copy modified core JavaScript files (auto-login functionality)
+# Note: In production, you may need to build the JS first with npm run build
+COPY --chown=www-data:www-data core/src/ /var/www/html/core/src/
+
+# The Nextcloud container handles the rest of the setup
+EXPOSE 80
